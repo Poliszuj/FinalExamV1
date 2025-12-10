@@ -1,0 +1,45 @@
+﻿@model IEnumerable<FinalExamV1.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee Report";
+    int totalCount = Model.Count();
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h2>HR Employee Report</h2>
+            <p class="mb-0">Generated on: @DateTime.Now.ToString("f")</p>
+        </div>
+        <div class="card-body">
+
+            <table class="table table-striped table-bordered">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.FullName</td>
+                            <td>@item.Department</td>
+                            <td>@item.Email</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="alert alert-info text-end">
+                <strong>Total Employees: </strong> <span class="badge bg-secondary" style="font-size: 1.2em;">@totalCount</span>
+            </div>
+
+        </div>
+        <div class="card-footer text-muted">
+            <button onclick="window.print()" class="btn btn-secondary">Print Report</button>
+        </div>
+    </div>
+</div>
